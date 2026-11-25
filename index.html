@@ -7,16 +7,20 @@
   <meta name="description" content="A spinning globe of research and inventions by other people that inspired me. Find a glowing dot and say hello.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <canvas id="stars" aria-hidden="true"></canvas>
   <div id="globe" aria-label="Interactive globe of inspirations"></div>
 
-  <!-- Top-right banner -->
+  <!-- Top-right banner: peaceful rotating "Thank you" / country greeting -->
   <header class="banner" id="banner">
-    <h1 id="bannerText">CURRENT INSPIRATIONS</h1>
-    <p id="bannerSub">Citation catalog</p>
+    <div class="banner-stage" id="bannerStage">
+      <div class="banner-slide">
+        <h1 class="banner-text" id="bannerText" lang="en">Thank you</h1>
+        <p class="banner-sub" id="bannerSub">Around the world</p>
+      </div>
+    </div>
   </header>
 
   <!-- Left: fly-to drawer -->
@@ -72,8 +76,9 @@
 
   <script src="vendor/globe.gl.min.js"></script>
   <script src="data/countries.js"></script>
-  <script src="data/citations.js?v=7"></script>
+  <script src="data/greetings.js?v=8"></script>
+  <script src="data/citations.js?v=8"></script>
   <script src="js/audio.js"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/app.js?v=8"></script>
 </body>
 </html>

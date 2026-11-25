@@ -3,7 +3,7 @@
   'use strict';
 
   var CFG = Object.assign({
-    pageTitle: document.title, bannerText: 'CURRENT INSPIRATIONS', bannerSubtitle: '', intro: '', showExampleBadges: true
+    pageTitle: document.title, bannerCycleMs: 4800, intro: '', showExampleBadges: true
   }, window.CITATION_GLOBE_CONFIG || {});
   var ENTRIES = (window.CITATIONS || []).slice();
   var $ = function (id) { return document.getElementById(id); };
@@ -11,9 +11,6 @@
 
   /* ---------- Static text from config ---------- */
   document.title = CFG.pageTitle;
-  $('bannerText').textContent = CFG.bannerText;
-  $('bannerSub').textContent = CFG.bannerSubtitle;
-  $('bannerSub').hidden = !CFG.bannerSubtitle;
   if (CFG.intro) $('introText').textContent = CFG.intro;
 
   /* ---------- Country name handling ---------- */
@@ -22,9 +19,9 @@
     'usa': 'United States of America', 'us': 'United States of America', 'united states': 'United States of America', 'america': 'United States of America',
     'uk': 'United Kingdom', 'great britain': 'United Kingdom', 'england': 'United Kingdom', 'scotland': 'United Kingdom', 'wales': 'United Kingdom',
     'czech republic': 'Czechia', 'russian federation': 'Russia', 'south korea': 'South Korea', 'korea': 'South Korea',
-    'the netherlands': 'Netherlands', 'holland': 'Netherlands', 'ivory coast': "Côte d'Ivoire", 'burma': 'Myanmar', 'turkey': 'Türkiye', 'turkiye': 'Türkiye',
+    'the netherlands': 'Netherlands', 'holland': 'Netherlands', 'ivory coast': "Côte d'Ivoire", 'burma': 'Myanmar', 'turkey': 'Turkey', 'turkiye': 'Turkey', 'türkiye': 'Turkey',
     'bosnia': 'Bosnia and Herz.', 'bosnia and herzegovina': 'Bosnia and Herz.', 'dominican republic': 'Dominican Rep.', 'eswatini': 'eSwatini', 'swaziland': 'eSwatini',
-    'democratic republic of the congo': 'Dem. Rep. Congo', 'drc': 'Dem. Rep. Congo', 'republic of the congo': 'Congo', 'north macedonia': 'North Macedonia',
+    'democratic republic of the congo': 'Dem. Rep. Congo', 'drc': 'Dem. Rep. Congo', 'republic of the congo': 'Congo', 'north macedonia': 'Macedonia',
     'central african republic': 'Central African Rep.', 'south sudan': 'S. Sudan', 'western sahara': 'W. Sahara', 'czechoslovakia': 'Czechia'
   };
   var norm = function (s) { return String(s || '').trim().toLowerCase(); };
@@ -117,13 +114,197 @@
     setTimeout(hideSoundHint, 22000);
   }
   paintAudioUI();
-  document.addEventListener('visibilitychange', function () { if (!NA) return; if (document.hidden) NA.suspend(); else if (pref.on) NA.resume(); });
+  document.addEventListener('visibilitychange', function () {
+    if (NA) { if (document.hidden) NA.suspend(); else if (pref.on) NA.resume(); }
+    if (document.hidden) pauseBannerCycle(); else resumeBannerCycle();
+  });
 
   /* ---------- Helpers ---------- */
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function safeUrl(u) { return /^https?:\/\//i.test(u) ? u : '#'; }
   var toastT;
   function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2400); }
+
+  /* ---------- Multilingual "Thank you" banner ---------- */
+  var bannerEl = $('banner'), bannerStage = $('bannerStage');
+  var WORLD_THANKS = (Array.isArray(window.WORLD_THANKS) && window.WORLD_THANKS.length)
+    ? window.WORLD_THANKS
+    : [{ text: 'Thank you', lang: 'en', label: 'English', sub: 'Around the world' }];
+  var COUNTRY_THANKS = window.COUNTRY_THANKS || {};
+  var countryThanksByNorm = {};
+  Object.keys(COUNTRY_THANKS).forEach(function (k) { countryThanksByNorm[norm(k)] = COUNTRY_THANKS[k]; });
+
+  var NON_LATIN_RE = /[^\u0000-\u024F\u1E00-\u1EFF\s·.,'’ʻ\-?!]/;
+  var WIDE_CHAR_RE = /[\u1100-\u11FF\u2E80-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF\uFE30-\uFE6F\uFF00-\uFFEF]/;
+  function visualLen(str) {
+    var s = String(str || ''), n = 0;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (WIDE_CHAR_RE.test(ch)) n += 1.65;
+      else if (/[\s·.,'’ʻ\-]/.test(ch)) n += 0.55;
+      else n += 1;
+    }
+    return n;
+  }
+  function greetingForWorld(idx) {
+    var w = WORLD_THANKS[((idx % WORLD_THANKS.length) + WORLD_THANKS.length) % WORLD_THANKS.length];
+    var sub = w.sub || (w.lang === 'en' ? 'Around the world' : (w.label ? w.label + ' · Thank you' : 'Thank you'));
+    return { text: w.text, sub: sub, lang: w.lang || 'en', rtl: !!w.rtl, active: false };
+  }
+  function greetingForCountry(countryName) {
+    var canon = canonicalCountry(countryName) || countryName;
+    var g = COUNTRY_THANKS[canon] || countryThanksByNorm[norm(canon)] || countryThanksByNorm[norm(countryName)];
+    if (!g) return { text: 'Thank you, ' + canon, sub: 'With gratitude', lang: 'en', rtl: false, active: true };
+    var lang = g.lang || 'en';
+    var sub = g.sub || (lang === 'en' ? 'With gratitude' : ('Thank you, ' + (g.en || canon) + (g.label ? ' · ' + g.label : '')));
+    return { text: g.text, sub: sub, lang: lang, rtl: !!g.rtl, active: true };
+  }
+  function buildBannerSlide(spec) {
+    var slide = el('div', 'banner-slide');
+    var h1 = el('h1', 'banner-text', spec.text);
+    h1.id = 'bannerText';
+    if (spec.lang) h1.lang = spec.lang;
+    if (spec.rtl) { h1.dir = 'rtl'; h1.style.unicodeBidi = 'isolate'; }
+    if (NON_LATIN_RE.test(spec.text)) h1.classList.add('non-latin');
+    var vlen = visualLen(spec.text);
+    if (vlen > 33) h1.classList.add('very-long');
+    else if (vlen > 21) h1.classList.add('long');
+    slide.appendChild(h1);
+    var p = el('p', 'banner-sub', spec.sub || '');
+    p.id = 'bannerSub';
+    p.hidden = !spec.sub;
+    slide.appendChild(p);
+    return slide;
+  }
+
+  var bannerIdx = 0, bannerCycleTimer = null, bannerPeekTimer = null;
+  var bannerInTimer = null, bannerCleanTimer = null, bannerToken = 0, lastBannerKey = '';
+  var bannerCycleMs = Math.max(2500, +CFG.bannerCycleMs || 4800);
+
+  function showBanner(spec, opts) {
+    if (!bannerEl || !bannerStage) return;
+    opts = opts || {};
+    var key = spec.text + '|' + spec.sub + '|' + (spec.active ? '1' : '0');
+    if (key === lastBannerKey && !opts.force) return;
+    lastBannerKey = key;
+
+    var nextSlide = buildBannerSlide(spec);
+    if (opts.immediate || reduceMotion) {
+      bannerToken++;
+      clearTimeout(bannerInTimer);
+      clearTimeout(bannerCleanTimer);
+      bannerEl.classList.toggle('country-active', !!spec.active);
+      bannerEl.style.transition = '';
+      bannerEl.style.width = '';
+      bannerStage.textContent = '';
+      bannerStage.appendChild(nextSlide);
+      return;
+    }
+
+    var myToken = ++bannerToken;
+    clearTimeout(bannerInTimer);
+    clearTimeout(bannerCleanTimer);
+
+    var fromW = bannerEl.getBoundingClientRect().width;
+    var oldSlides = bannerStage.querySelectorAll('.banner-slide');
+    var outgoing = null;
+    for (var i = 0; i < oldSlides.length; i++) {
+      var s = oldSlides[i];
+      if (!s.classList.contains('leaving') && !outgoing) outgoing = s;
+      else s.remove();
+    }
+    if (outgoing) {
+      var outW = outgoing.getBoundingClientRect().width;
+      var outTop = outgoing.offsetTop;
+      var outH1 = outgoing.querySelector('h1');
+      var outP = outgoing.querySelector('p');
+      if (outH1) outH1.removeAttribute('id');
+      if (outP) outP.removeAttribute('id');
+      outgoing.style.width = outW + 'px';
+      outgoing.style.top = outTop + 'px';
+      outgoing.classList.remove('entering');
+      outgoing.classList.add('leaving');
+    }
+
+    nextSlide.classList.add('entering');
+    bannerStage.appendChild(nextSlide);
+
+    bannerEl.style.transition = 'none';
+    bannerEl.style.width = '';
+    var toW = bannerEl.getBoundingClientRect().width;
+    var nextInnerW = nextSlide.getBoundingClientRect().width;
+    nextSlide.style.width = nextInnerW + 'px';
+
+    if (fromW > 0 && Math.abs(toW - fromW) > 1.5) {
+      bannerEl.style.width = fromW + 'px';
+      void bannerEl.offsetWidth;
+      bannerEl.style.transition = '';
+      bannerEl.style.width = toW + 'px';
+    } else {
+      void bannerEl.offsetWidth;
+      bannerEl.style.transition = '';
+    }
+    bannerEl.classList.toggle('country-active', !!spec.active);
+
+    var delay = opts.quick ? 130 : 240;
+    bannerInTimer = setTimeout(function () {
+      if (myToken !== bannerToken) return;
+      requestAnimationFrame(function () {
+        if (myToken !== bannerToken) return;
+        nextSlide.classList.remove('entering');
+      });
+    }, delay);
+
+    bannerCleanTimer = setTimeout(function () {
+      if (myToken !== bannerToken) return;
+      if (outgoing && outgoing.parentNode) outgoing.remove();
+      nextSlide.style.width = '';
+      bannerEl.style.width = '';
+    }, delay + 820);
+  }
+
+  function pauseBannerCycle() { clearTimeout(bannerCycleTimer); bannerCycleTimer = null; }
+  function resumeBannerCycle() {
+    clearTimeout(bannerCycleTimer); bannerCycleTimer = null;
+    if (reduceMotion || selectedCountry || bannerPeekTimer || document.hidden || WORLD_THANKS.length < 2) return;
+    bannerCycleTimer = setTimeout(function () {
+      if (selectedCountry || bannerPeekTimer || document.hidden) return;
+      bannerIdx = (bannerIdx + 1) % WORLD_THANKS.length;
+      showBanner(greetingForWorld(bannerIdx), { quick: false });
+      resumeBannerCycle();
+    }, bannerCycleMs);
+  }
+  function setBannerCountry(countryName) {
+    pauseBannerCycle();
+    clearTimeout(bannerPeekTimer); bannerPeekTimer = null;
+    if (countryName) {
+      showBanner(greetingForCountry(countryName), { quick: true });
+    } else {
+      bannerIdx = reduceMotion ? 0 : (bannerIdx + 1) % WORLD_THANKS.length;
+      showBanner(greetingForWorld(bannerIdx), { quick: false });
+      resumeBannerCycle();
+    }
+  }
+  function peekBannerCountry(countryName) {
+    if (!countryName || selectedCountry) return;
+    pauseBannerCycle();
+    clearTimeout(bannerPeekTimer);
+    showBanner(greetingForCountry(countryName), { quick: true });
+    bannerPeekTimer = setTimeout(function () {
+      bannerPeekTimer = null;
+      if (!selectedCountry) {
+        bannerIdx = reduceMotion ? 0 : (bannerIdx + 1) % WORLD_THANKS.length;
+        showBanner(greetingForWorld(bannerIdx), { quick: false });
+        resumeBannerCycle();
+      }
+    }, 5500);
+  }
+  function resetBannerWidth() {
+    if (!bannerEl) return;
+    bannerEl.style.width = '';
+    var active = bannerStage && bannerStage.querySelector('.banner-slide:not(.leaving)');
+    if (active) active.style.width = '';
+  }
 
   if (typeof Globe !== 'function') { fatal('Could not load the globe library.'); return; }
   function fatal(msg) {
@@ -133,6 +314,8 @@
 
   /* ---------- State ---------- */
   var hoverPoly = null, selectedCountry = null, activeMarker = null, panelOpen = false, resumeTimer = null, interacted = false;
+  showBanner(greetingForWorld(0), { immediate: true, force: true });
+  resumeBannerCycle();
   var isDragging = false, isFlying = false, flyTimer = null, lastMarkerClickAt = 0;
   function isMarkerClick(ev) {
     return (performance.now() - lastMarkerClickAt < 250) || !!(ev && ev.target && ev.target.closest && ev.target.closest('.marker'));
@@ -257,14 +440,14 @@
     .onPolygonClick(function (f, ev, coords) {
       if (isMarkerClick(ev)) return;
       var list = byCountry[f.properties.name];
-      if (!list) { toast('No inspirations in ' + f.properties.name + ' yet… maybe soon!'); sfx('nope'); return; }
+      if (!list) { toast('No inspirations in ' + f.properties.name + ' yet… maybe soon!'); sfx('nope'); peekBannerCountry(f.properties.name); return; }
       openCountry(f.properties.name, null, true);
     })
     .onGlobeClick(function (coords, ev) {
       if (isMarkerClick(ev)) return;
       if (coords) {
         var emptyName = countryAt(coords.lat, coords.lng);
-        if (emptyName) { toast('No inspirations in ' + emptyName + ' yet… maybe soon!'); sfx('nope'); return; }
+        if (emptyName) { toast('No inspirations in ' + emptyName + ' yet… maybe soon!'); sfx('nope'); peekBannerCountry(emptyName); return; }
       }
       if (panelOpen) closePanel();
     })
@@ -471,6 +654,7 @@
     world.width(window.innerWidth).height(window.innerHeight);
     try { world.renderer().setPixelRatio(getPixelRatio()); } catch (e) { /* ignore */ }
     if (starShaderMat) starShaderMat.uniforms.uPixelRatio.value = getPixelRatio();
+    resetBannerWidth();
     scheduleLabelLayout(100);
   }
   window.addEventListener('resize', resize); resize();
@@ -866,6 +1050,7 @@
     if (!focusId && marker) focusId = marker.entries[0].id;
     var wasOpen = panelOpen;
     selectedCountry = country; refreshPolys();
+    setBannerCountry(country);
     renderPanel(country, focusId);
     setActiveMarker(marker || markerFor(focusId ? entryById[focusId] : list[0]));
     syncSelectedVisuals();
@@ -899,7 +1084,7 @@
     if (!panelOpen) return;
     panelOpen = false; panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true');
     setTimeout(function () { if (!panelOpen) panel.hidden = true; }, 320);
-    selectedCountry = null; setActiveMarker(null); syncSelectedVisuals(); refreshPolys(); sfx('close');
+    selectedCountry = null; setActiveMarker(null); setBannerCountry(null); syncSelectedVisuals(); refreshPolys(); sfx('close');
     history.replaceState(null, '', location.pathname + location.search);
     scheduleResume(2500);
   }
@@ -943,5 +1128,5 @@
   if (window.innerWidth < 760) { $('drawer').classList.add('closed'); $('drawerToggle').setAttribute('aria-expanded', 'false'); }
 
   // Handy for debugging / screenshots
-  window.citationGlobe = { world: world, openEntry: function (id) { flyToEntry(entryById[id], true); }, entries: ENTRIES };
+  window.citationGlobe = { world: world, openEntry: function (id) { flyToEntry(entryById[id], true); }, setBannerCountry: setBannerCountry, entries: ENTRIES };
 })();

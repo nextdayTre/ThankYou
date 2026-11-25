@@ -37,7 +37,7 @@ Open **`data/citations.js`**, copy one of the objects in the `CITATIONS` list, p
 ```
 
 Save and refresh. Several entries in the same country share one panel; several at the same place share one dot.
-The top-of-page text (banner, subtitle, intro line, page title) is in `CITATION_GLOBE_CONFIG` at the top of the same file.
+Page text and settings are in `CITATION_GLOBE_CONFIG` at the top of the same file; the rotating multilingual "Thank you" banner and per-country greetings live in `data/greetings.js`.
 
 ### Country names
 `country` has to match the map's country names (Natural Earth names), e.g. `Austria`, `Russia`, `India`, `France`,
@@ -58,6 +58,7 @@ css/style.css         Wii-style UI (fonts, panel, banner, markers)
 js/app.js             globe, interaction, panel, search, sound controls
 js/audio.js           generated night music, swoosh and chimes (Web Audio, no files)
 data/citations.js     <-- YOUR DATA (and page text)
+data/greetings.js     multilingual "Thank you" cycle & per-country national greetings
 data/countries.js     country borders (generated; rarely edited)
 assets/earth-day.webp       8K natural earth texture (NASA Blue Marble via Solar System Scope, CC BY 4.0)
 assets/earth-night.webp     8K city lights texture (NASA Black Marble via Solar System Scope, CC BY 4.0)

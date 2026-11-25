@@ -20,8 +20,9 @@
 
 window.CITATION_GLOBE_CONFIG = {
   pageTitle: "Citation Globe — inspirations from around the world",
-  bannerText: "CURRENT INSPIRATIONS",
-  bannerSubtitle: "Trevor's citation catalog",
+  // Top-right banner cycles "Thank you" in world languages (see data/greetings.js)
+  // and greets each selected country in its national language.
+  bannerCycleMs: 4800,
   intro: "Spin the globe, find a glowing dot, and meet someone who inspired me.",
   // Set to false to hide the little "Example" badge system entirely:
   showExampleBadges: true
