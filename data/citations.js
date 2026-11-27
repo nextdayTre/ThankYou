@@ -699,6 +699,92 @@ window.CITATIONS = [
     tags: ["music", "pop", "rhythm", "outkast"],
     example: false
   },
+  {
+    id: "mister-rogers-neighborhood",
+    title: "Mister Rogers' Neighborhood",
+    creator: "Fred Rogers",
+    year: 1968,
+    country: "United States of America",
+    lat: 40.4406, lon: -79.9959,
+    place: "Pittsburgh, Pennsylvania",
+    description:
+      "Created and hosted by Fred Rogers at Pittsburgh's WQED public television station from 1968 to 2001, the show welcomed generations of children with patience, gentleness, and genuine respect — proving that quiet kindness, curiosity, and honest feeling belong on television.",
+    links: [
+      { label: "Wikipedia: Fred Rogers", url: "https://en.wikipedia.org/wiki/Fred_Rogers" },
+      { label: "Wikipedia: Mister Rogers' Neighborhood", url: "https://en.wikipedia.org/wiki/Mister_Rogers%27_Neighborhood" }
+    ],
+    tags: ["television", "kindness", "education", "music"],
+    example: false
+  },
+  {
+    id: "marvin-gaye-whats-going-on",
+    title: "What's Going On & the voice of soul",
+    creator: "Marvin Gaye",
+    year: 1971,
+    country: "United States of America",
+    lat: 42.3314, lon: -83.0458,
+    place: "Detroit, Michigan",
+    description:
+      "Born in Washington, D.C., Marvin Gaye rose to stardom at Motown in Detroit before fighting for creative freedom to record What's Going On with the Funk Brothers — a lush, deeply human song cycle of compassion, conscience, and soul that reshaped popular music.",
+    links: [
+      { label: "Wikipedia: Marvin Gaye", url: "https://en.wikipedia.org/wiki/Marvin_Gaye" },
+      { label: "Wikipedia: What's Going On (album)", url: "https://en.wikipedia.org/wiki/What%27s_Going_On_(Marvin_Gaye_album)" }
+    ],
+    tags: ["music", "soul", "motown", "songwriting"],
+    example: false
+  },
+  {
+    id: "goku-dragon-ball-z",
+    title: "Son Goku (Dragon Ball Z)",
+    creator: "Akira Toriyama",
+    year: 1989,
+    country: "Japan",
+    lat: 35.2022, lon: 136.8473,
+    place: "Kiyosu, Aichi",
+    description:
+      "Created by Akira Toriyama in Kiyosu, Aichi — first appearing in the Dragon Ball manga in 1984 and soaring worldwide when Dragon Ball Z premiered in 1989 — Son Goku is a pure-hearted martial artist whose joy in training, mercy toward rivals, and refusal to stop growing have inspired generations around the world.",
+    links: [
+      { label: "Wikipedia: Goku", url: "https://en.wikipedia.org/wiki/Goku" },
+      { label: "Wikipedia: Dragon Ball Z", url: "https://en.wikipedia.org/wiki/Dragon_Ball_Z" },
+      { label: "Wikipedia: Akira Toriyama", url: "https://en.wikipedia.org/wiki/Akira_Toriyama" }
+    ],
+    tags: ["anime", "manga", "dragon ball", "perseverance"],
+    example: false
+  },
+  {
+    id: "temple-grandin-thinking-in-pictures",
+    title: "Humane livestock design & Thinking in Pictures",
+    creator: "Temple Grandin",
+    year: 1995,
+    country: "United States of America",
+    lat: 40.5853, lon: -105.0844,
+    place: "Fort Collins, Colorado",
+    description:
+      "Animal scientist, professor at Colorado State University, and autism advocate who drew on her own visual mind — explored in Thinking in Pictures — to redesign livestock handling facilities around how animals actually see and feel, dramatically reducing stress and fear across North America.",
+    links: [
+      { label: "Wikipedia: Temple Grandin", url: "https://en.wikipedia.org/wiki/Temple_Grandin" },
+      { label: "Wikipedia: Thinking in Pictures", url: "https://en.wikipedia.org/wiki/Thinking_in_Pictures" },
+      { label: "Temple Grandin's official site", url: "https://www.grandin.com/" }
+    ],
+    tags: ["science", "animals", "neurodiversity", "design", "empathy"],
+    example: false
+  },
+  {
+    id: "trait-razor",
+    title: "Trait Razor Productions & Baltimore hip-hop",
+    creator: "Trait Razor",
+    year: "2009–present",
+    country: "United States of America",
+    lat: 39.2904, lon: -76.6122,
+    place: "Baltimore, Maryland",
+    description:
+      "Independent Baltimore hip-hop artist, producer, and visual creator behind Trait Razor Productions — bringing sharp lyricism, self-directed visuals, and unmistakable Baltimore energy across tracks like \"Get Up\", \"SNKRS\", \"Come Thru\", \"Osprey\", and \"Topic\".",
+    links: [
+      { label: "Instagram: @traitrazor", url: "https://www.instagram.com/traitrazor" }
+    ],
+    tags: ["music", "hip-hop", "baltimore", "production"],
+    example: false
+  },
 
   /* ---------- Starter examples (swap these for your own!) ---------- */
   {
