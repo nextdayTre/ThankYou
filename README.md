@@ -50,6 +50,52 @@ Common aliases like `USA`, `UK`, `Czech Republic`, `Turkey` also work. If a name
 **GitHub Pages:** push this folder to a repo → *Settings → Pages → Deploy from a branch → `main` / root*. Done: `https://<you>.github.io/<repo>/`.
 (A `.nojekyll` file is included.) Netlify / Cloudflare Pages / any static host works the same: just upload the folder.
 
+## Let others fork it
+
+Under the banner there is a **Fork this globe** button (and a shareable deep link:
+`index.html#fork`). It opens a three-step copy-paste kit so a visitor — or their AI —
+can spin up their own globe without reading any code:
+
+1. **Copy the prompt** → paste it into ChatGPT, Claude, Gemini, Cursor, or any agent.
+   It interviews them for 8–15 inspirations, then writes `data/citations.js` (and
+   explains how to publish: GitHub Pages, or drag the ZIP onto Netlify Drop).
+2. **Copy / download `citations.js`** → a blank data file with the comments and one
+   example entry, for humans who would rather fill it in themselves.
+3. **Fork on GitHub / Download ZIP** → the code itself.
+
+The prompt, the blank file and the repo links are all in **`data/fork-kit.js`** — edit
+that one file to change the wording, and the button, downloads and the machine-readable
+copy embedded in the page all follow. A page that a script or agent reads also gets the
+kit as JSON in `<script type="application/json" id="citation-globe-fork-kit">`, plus
+`window.citationGlobe.fork.getPrompt()`.
+
+To check the whole flow in headless Chrome (open, copy, downloads, `#fork` link, mobile
+sheet): `node tools/check-fork.mjs http://127.0.0.1:8000/` while the local server runs
+(set `CHROME_PATH` if Chrome is somewhere unusual).
+
+## Everyday Earth
+
+Next to **Fork this globe** is **Everyday Earth** — a guided tour of eight everyday
+systems that only work because countries and people cooperate: the North Atlantic air
+traffic handoff at 30°W, ICAO's shared standards, weather satellites, the polio
+vaccination last mile, the International Space Station, the Svalbard seed vault, the
+postal union, and the measurement treaty behind the SI.
+
+Opening it draws animated great-circle arcs on the globe and walks through a card for
+each stop, with a short story and a thank-you to the people who keep it running,
+finishing on **“Thank you, night shift.”** The camera flies to each stop, a gold beacon
+marks the place, and the drawer, credits and sound controls fade back so the globe has
+room. `Esc`, the close button, or **Back to the globe** ends the tour; clicking a
+country or dot hands control back to the normal info panel.
+
+Deep links: `index.html#everyday` (cover) and `index.html#everyday/<stop>` — for example
+`#everyday/atc`, `#everyday/weather`, `#everyday/seeds`. Stops, arcs, camera views and
+all copy live in **`data/everyday.js`**; `js/everyday.js` is the player. Keyboard:
+← / → walk the tour, Esc closes it.
+
+`node tools/check-everyday.mjs http://127.0.0.1:8000/` verifies the whole tour headlessly
+(arcs, all eight stops, deep link, country/fork handoff, mobile sheet).
+
 ## What's inside
 
 ```
@@ -57,7 +103,11 @@ index.html            page shell
 css/style.css         Wii-style UI (fonts, panel, banner, markers)
 js/app.js             globe, interaction, panel, search, sound controls
 js/audio.js           generated night music, swoosh and chimes (Web Audio, no files)
+js/fork.js            the "Fork this globe" panel (copy, download, #fork link)
+js/everyday.js        the Everyday Earth tour (arcs, beacon, cards)
 data/citations.js     <-- YOUR DATA (and page text)
+data/everyday.js      the eight Everyday Earth stops, arcs and tour copy
+data/fork-kit.js      the copy-paste fork prompt + blank data file
 data/greetings.js     multilingual "Thank you" cycle & per-country national greetings
 data/countries.js     country borders (generated; rarely edited)
 assets/earth-day.webp       8K natural earth texture (NASA Blue Marble via Solar System Scope, CC BY 4.0)
@@ -67,7 +117,7 @@ assets/earth-normal.webp    4K terrain normal map (Solar System Scope, CC BY 4.0
 assets/earth-specular.webp  4K ocean specular mask (Solar System Scope, CC BY 4.0)
 assets/fonts/         Nunito (rounded sans, SIL OFL)
 vendor/               globe.gl 2.46.2 (bundles three.js r187), licences
-tools/                scripts used to generate the texture + borders (optional)
+tools/                generators for textures + borders, and the check-fork / check-everyday scripts
 ```
 
 ### Night music & sound effects

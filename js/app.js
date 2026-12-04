@@ -1004,6 +1004,8 @@
     setTimeout(function () { if ($('loading')) $('loading').remove(); }, 1200);
     var h = decodeURIComponent((location.hash || '').slice(1));
     if (h && entryById[h]) setTimeout(function () { flyToEntry(entryById[h], true); }, 900);
+    document.body.dataset.globeReady = 'true';
+    try { document.dispatchEvent(new CustomEvent('citation-globe:ready')); } catch (e) { /* ignore */ }
     if (window.__globeReady) window.__globeReady();
   });
   window.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
@@ -1047,6 +1049,7 @@
   function openCountry(country, focusId, fly, marker) {
     var list = byCountry[country];
     if (!list) return;
+    try { document.dispatchEvent(new CustomEvent('citation-globe:country-open')); } catch (e) { /* ignore */ }
     if (!focusId && marker) focusId = marker.entries[0].id;
     var wasOpen = panelOpen;
     selectedCountry = country; refreshPolys();
@@ -1128,5 +1131,5 @@
   if (window.innerWidth < 760) { $('drawer').classList.add('closed'); $('drawerToggle').setAttribute('aria-expanded', 'false'); }
 
   // Handy for debugging / screenshots
-  window.citationGlobe = { world: world, openEntry: function (id) { flyToEntry(entryById[id], true); }, setBannerCountry: setBannerCountry, entries: ENTRIES };
+  window.citationGlobe = { world: world, openEntry: function (id) { flyToEntry(entryById[id], true); }, setBannerCountry: setBannerCountry, closePanel: closePanel, sfx: sfx, entries: ENTRIES };
 })();
