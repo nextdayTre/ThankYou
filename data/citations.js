@@ -98,7 +98,7 @@ window.CITATIONS = [
       { label: "Wikipedia: Hexagram (I Ching)", url: "https://en.wikipedia.org/wiki/Hexagram_(I_Ching)" },
       { label: "Wikipedia: Binary number (history)", url: "https://en.wikipedia.org/wiki/Binary_number" }
     ],
-    tags: ["math", "binary-thread", "binary", "philosophy"],
+    tags: ["math", "binary-thread", "binary", "philosophy", "infinite-compassion"],
     example: false
   },
   {
@@ -259,7 +259,7 @@ window.CITATIONS = [
       { label: "Wikipedia: Max Mathews", url: "https://en.wikipedia.org/wiki/Max_Mathews" },
       { label: "Wikipedia: MUSIC-N", url: "https://en.wikipedia.org/wiki/MUSIC-N" }
     ],
-    tags: ["audio-evolution", "computer music", "synthesis", "digital audio"],
+    tags: ["audio-evolution", "computer music", "synthesis", "digital audio", "infinite-compassion"],
     example: false
   },
   {
@@ -615,14 +615,15 @@ window.CITATIONS = [
     lat: 33.3152, lon: 44.3661,
     place: "Baghdad",
     description:
-      "Born in Kufa and educated in Baghdad, where he worked in the House of Wisdom, al-Kindi is remembered as \"the philosopher of the Arabs\", but he was also the first music theorist of the Arabic-Islamic world whose writing survives. His Risala fi hubr ta'lif al-alhan (Epistle on the Composition of Melodies) ties Greek ideas of harmonic ratio to the ʿud: it describes tuning and fretting by Pythagorean string-length ratios such as 9:8 (a whole tone), 32:27 (a minor third) and 4:3 (a fourth), and names the notes with letters of the Arabic alphabet. Modern analysts read the text as describing a 12-note chromatic scale on the ʿud, and it also describes a fifth string (whether that string was practical or purely theoretical is debated). Caveat: the epistle survives only as a damaged, fragmentary copy, so parts of this picture are scholarly reconstruction.",
+      "Born in Kufa and educated in Baghdad, where he worked in the House of Wisdom, al-Kindi is remembered as \"the philosopher of the Arabs\". His Risala fi istikhraj al-mu'amma (On Deciphering Cryptographic Messages) is the earliest known description of frequency analysis: counting how often each letter appears in order to break a cipher. He was also the first music theorist of the Arabic-Islamic world whose writing survives. His Risala fi hubr ta'lif al-alhan (Epistle on the Composition of Melodies) ties Greek ideas of harmonic ratio to the ʿud: it describes tuning and fretting by Pythagorean string-length ratios such as 9:8 (a whole tone), 32:27 (a minor third) and 4:3 (a fourth), and names the notes with letters of the Arabic alphabet. Modern analysts read the text as describing a 12-note chromatic scale on the ʿud, and it also describes a fifth string (whether that string was practical or purely theoretical is debated). Caveat: the epistle survives only as a damaged, fragmentary copy, so parts of this picture are scholarly reconstruction.",
     links: [
       { label: "Wikipedia: Al-Kindi", url: "https://en.wikipedia.org/wiki/Al-Kindi" },
       { label: "Stanford Encyclopedia of Philosophy: Al-Kindi", url: "https://plato.stanford.edu/entries/al-kindi/" },
       { label: "Muslim Heritage: The Muslim Influence on Musical Theory", url: "https://muslimheritage.com/influence-on-musical-theory/" },
-      { label: "Wikipedia: Pythagorean tuning", url: "https://en.wikipedia.org/wiki/Pythagorean_tuning" }
+      { label: "Wikipedia: Pythagorean tuning", url: "https://en.wikipedia.org/wiki/Pythagorean_tuning" },
+      { label: "Wikipedia: Frequency analysis", url: "https://en.wikipedia.org/wiki/Frequency_analysis" }
     ],
-    tags: ["music-and-math", "instruments-and-scales", "islamic-golden-age", "strings", "scales", "ratios"],
+    tags: ["music-and-math", "instruments-and-scales", "islamic-golden-age", "strings", "scales", "ratios", "cryptography", "infinite-compassion"],
     example: false
   },
   {
@@ -766,7 +767,7 @@ window.CITATIONS = [
       { label: "Wikipedia: Thinking in Pictures", url: "https://en.wikipedia.org/wiki/Thinking_in_Pictures" },
       { label: "Temple Grandin's official site", url: "https://www.grandin.com/" }
     ],
-    tags: ["science", "animals", "neurodiversity", "design", "empathy"],
+    tags: ["science", "animals", "neurodiversity", "design", "empathy", "infinite-compassion-lineage"],
     example: false
   },
   {
@@ -786,41 +787,558 @@ window.CITATIONS = [
     example: false
   },
 
-  /* ---------- Starter examples (swap these for your own!) ---------- */
+  /* ---------- The Infinite Compassion (La Compassion Infinie de la Chaleur): the paper's references ---------- */
   {
-    id: "ramanujan-partitions",
-    title: "Partition asymptotics & congruences",
-    creator: "Srinivasa Ramanujan (with G. H. Hardy)",
-    year: 1918,
-    country: "India",
-    lat: 10.9617, lon: 79.3881,
-    place: "Kumbakonam",
+    id: "archimedes-sphere-cylinder",
+    title: "On the Sphere and Cylinder",
+    creator: "Archimedes of Syracuse",
+    year: "c. 225 BC",
+    country: "Italy",
+    lat: 37.0755, lon: 15.2866,
+    place: "Syracuse, Sicily",
     description:
-      "How many ways can a number be written as a sum? Ramanujan, who grew up in Kumbakonam, found startling patterns in partitions; with Hardy he gave the 1918 asymptotic formula for p(n).",
+      "Working in the Greek city of Syracuse on Sicily, Archimedes proved that a sphere has two-thirds the volume and two-thirds the surface of the cylinder that just wraps it, and that slices of equal height cut equal areas from a sphere's surface (the 'hat-box' theorem). He was so proud of the sphere-and-cylinder result that he asked for it to be carved on his tomb, and Cicero reported finding that tomb, overgrown, in 75 BC. His constant-area slicing is the first stone of the Ramanujan Chime's hollow-sphere geometry.",
     links: [
-      { label: "Wikipedia: Partition function", url: "https://en.wikipedia.org/wiki/Partition_function_(number_theory)" },
-      { label: "Wikipedia: Srinivasa Ramanujan", url: "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan" }
+      { label: "Wikipedia: Archimedes", url: "https://en.wikipedia.org/wiki/Archimedes" },
+      { label: "Wikipedia: On the Sphere and Cylinder", url: "https://en.wikipedia.org/wiki/On_the_Sphere_and_Cylinder" },
+      { label: "Wikipedia: Archimedes' hat-box theorem", url: "https://en.wikipedia.org/wiki/Archimedes%27_hat-box_theorem" }
     ],
-    tags: ["math", "number theory"],
-    example: true
+    tags: ["math", "geometry", "ancient", "infinite-compassion"],
+    example: false
   },
   {
-    id: "fourier-heat-analysis",
-    title: "Fourier series & analysis",
-    creator: "Joseph Fourier",
-    year: 1822,
+    id: "euler-introductio-formula",
+    title: "Introductio in analysin infinitorum & Euler's formula",
+    creator: "Leonhard Euler",
+    year: 1748,
+    country: "Switzerland",
+    lat: 47.5596, lon: 7.5886,
+    place: "Basel",
+    description:
+      "Born in Basel, where he studied under Johann Bernoulli (Daniel's father), Euler wrote the Introductio in analysin infinitorum while at the Berlin Academy, and it was printed in Lausanne in 1748. In it he set out e^(ix) = cos x + i sin x, the formula that joins circular motion to exponentials and sits underneath every phasor, oscillator and Fourier transform. The pin sits in his hometown, sharing a dot with Daniel Bernoulli, his friend and his sparring partner in the great vibrating-string debate.",
+    links: [
+      { label: "Wikipedia: Leonhard Euler", url: "https://en.wikipedia.org/wiki/Leonhard_Euler" },
+      { label: "Wikipedia: Euler's formula", url: "https://en.wikipedia.org/wiki/Euler%27s_formula" },
+      { label: "Wikipedia: Introductio in analysin infinitorum", url: "https://en.wikipedia.org/wiki/Introductio_in_analysin_infinitorum" }
+    ],
+    tags: ["math", "waves", "complex numbers", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "daniel-bernoulli-vibrating-strings",
+    title: "Vibrating strings as a sum of harmonics",
+    creator: "Daniel Bernoulli",
+    year: 1753,
+    country: "Switzerland",
+    lat: 47.5596, lon: 7.5886,
+    place: "Basel",
+    description:
+      "Born in Groningen into Basel's famous family of mathematicians, Daniel Bernoulli spent most of his career as a professor in Basel. In his 1753 memoir for the Berlin Academy he argued that a vibrating string moves as a sum of simple harmonic modes, the fundamental and its overtones all sounding at once. Euler and d'Alembert doubted such sums could describe every shape, and the argument ran for decades until Fourier showed how far the idea reaches. He is also remembered for Hydrodynamica (1738) and Bernoulli's principle.",
+    links: [
+      { label: "Wikipedia: Daniel Bernoulli", url: "https://en.wikipedia.org/wiki/Daniel_Bernoulli" },
+      { label: "Wikipedia: Vibrating string", url: "https://en.wikipedia.org/wiki/Vibrating_string" },
+      { label: "Wikipedia: Superposition principle", url: "https://en.wikipedia.org/wiki/Superposition_principle" }
+    ],
+    tags: ["math", "physics", "waves", "music-and-math", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "parseval-theorem",
+    title: "Parseval's theorem (energy is the same in time and frequency)",
+    creator: "Marc-Antoine Parseval des Chênes",
+    year: 1799,
     country: "France",
     lat: 48.8566, lon: 2.3522,
     place: "Paris",
     description:
-      "Any wiggle can be built from sine waves. Fourier's Analytical Theory of Heat (1822) is where the idea that powers every spectrum analyzer and EQ was set down.",
+      "Parseval, a French mathematician living in Paris, submitted a memoir to the Académie des Sciences in 1799 (printed in 1806) containing the identity now named after him. In today's language: the total energy of a signal is the same whether you add it up over time or over its frequency components. He stated it for series, before Fourier's work made it famous, and it is why a spectrum analyser's meters add up. A royalist, he was jailed in 1792 and later had to flee France after writing poems against Napoleon; he was nominated to the Académie five times but never elected.",
     links: [
-      { label: "Wikipedia: Fourier analysis", url: "https://en.wikipedia.org/wiki/Fourier_analysis" },
-      { label: "Wikipedia: Joseph Fourier", url: "https://en.wikipedia.org/wiki/Joseph_Fourier" }
+      { label: "Wikipedia: Marc-Antoine Parseval", url: "https://en.wikipedia.org/wiki/Marc-Antoine_Parseval" },
+      { label: "Wikipedia: Parseval's theorem", url: "https://en.wikipedia.org/wiki/Parseval%27s_theorem" }
     ],
-    tags: ["math", "waves", "sound design"],
-    example: true
+    tags: ["math", "waves", "energy", "infinite-compassion"],
+    example: false
   },
+  {
+    id: "fourier-heat-analysis",
+    title: "Théorie analytique de la chaleur: Fourier series & analysis",
+    creator: "Joseph Fourier",
+    year: 1822,
+    country: "France",
+    lat: 45.1885, lon: 5.7245,
+    place: "Grenoble",
+    description:
+      "Any wiggle can be built from sine waves. Born in Auxerre, Fourier did his heat experiments and wrote the 1807 memoir on the propagation of heat while serving as Napoleon's prefect of Isère in Grenoble (where he is also said to have encouraged the young Champollion). Lagrange and Laplace doubted his claim that any shape could be built from sines, but the work won the Academy's prize in 1812 and became Théorie analytique de la chaleur (Paris, 1822), the idea behind every spectrum analyser, EQ and MP3. The title La Compassion Infinie de la Chaleur is an homage to this book.",
+    links: [
+      { label: "Wikipedia: Joseph Fourier", url: "https://en.wikipedia.org/wiki/Joseph_Fourier" },
+      { label: "Wikipedia: Fourier series", url: "https://en.wikipedia.org/wiki/Fourier_series" },
+      { label: "Wikipedia: Fourier analysis", url: "https://en.wikipedia.org/wiki/Fourier_analysis" }
+    ],
+    tags: ["math", "waves", "sound design", "heat", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "helmholtz-sensations-of-tone",
+    title: "On the Sensations of Tone",
+    creator: "Hermann von Helmholtz",
+    year: 1863,
+    country: "Germany",
+    lat: 49.3988, lon: 8.6724,
+    place: "Heidelberg",
+    description:
+      "As professor of physiology at Heidelberg, the Potsdam-born Helmholtz published Die Lehre von den Tonempfindungen (1863), explaining timbre as the mix of a sound's overtones and consonance as the absence of rough beating between them. He picked out single partials with hollow glass and brass Helmholtz resonators, and rebuilt vowel sounds by blending electrically driven tuning forks, an early additive synthesizer.",
+    links: [
+      { label: "Wikipedia: Hermann von Helmholtz", url: "https://en.wikipedia.org/wiki/Hermann_von_Helmholtz" },
+      { label: "Wikipedia: On the Sensations of Tone", url: "https://en.wikipedia.org/wiki/On_the_Sensations_of_Tone" },
+      { label: "Wikipedia: Helmholtz resonance", url: "https://en.wikipedia.org/wiki/Helmholtz_resonance" }
+    ],
+    tags: ["music-and-math", "acoustics", "physics", "synthesis", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "cahill-telharmonium",
+    title: "The Telharmonium (Dynamophone)",
+    creator: "Thaddeus Cahill",
+    year: 1897,
+    country: "United States of America",
+    lat: 42.2043, lon: -72.6162,
+    place: "Holyoke, Massachusetts",
+    description:
+      "Cahill's Telharmonium (patented 1897) made tones with spinning alternators, or tonewheels, and added pure tones together to shape each timbre: additive synthesis, half a century before electronics made it easy. The 200-ton Mark II was built in the Cabot Street Mill in Holyoke from about 1902, then moved by rail in 1906 to Telharmonic Hall on Broadway in Manhattan, where music was piped to subscribers over telephone lines. Interference with phone calls and huge costs ended the venture, but the tonewheel idea came back in the Hammond organ.",
+    links: [
+      { label: "Wikipedia: Telharmonium", url: "https://en.wikipedia.org/wiki/Telharmonium" },
+      { label: "Wikipedia: Thaddeus Cahill", url: "https://en.wikipedia.org/wiki/Thaddeus_Cahill" }
+    ],
+    tags: ["audio-evolution", "synthesis", "invention", "music", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "ramanujan-partitions",
+    title: "Series for 1/π (1914) & partition asymptotics (1918)",
+    creator: "Srinivasa Ramanujan (with G. H. Hardy)",
+    year: 1914,
+    country: "India",
+    lat: 10.9617, lon: 79.3881,
+    place: "Kumbakonam",
+    description:
+      "Ramanujan grew up in Kumbakonam, and his paper Modular Equations and Approximations to π (1914), published the year he arrived in Cambridge, gave seventeen series for 1/π. One of them adds about eight correct digits with every term, and Bill Gosper used it in 1985 to compute 17 million digits. With G. H. Hardy he went on to the 1918 asymptotic formula for the partition numbers p(n), and it was Hardy's taxicab number 1729, the smallest number that is a sum of two cubes in two ways, that Ramanujan found 'very interesting'. See also Zu Chongzhi's 355/113 in Nanjing, which appears in the 1914 paper.",
+    links: [
+      { label: "Wikipedia: Srinivasa Ramanujan", url: "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan" },
+      { label: "Wikipedia: Ramanujan–Sato series", url: "https://en.wikipedia.org/wiki/Ramanujan%E2%80%93Sato_series" },
+      { label: "Ramanujan's 1914 paper (PDF)", url: "https://ramanujan.sirinudi.org/Volumes/published/ram06.pdf" },
+      { label: "Wikipedia: Partition function", url: "https://en.wikipedia.org/wiki/Partition_function_(number_theory)" },
+      { label: "Wikipedia: 1729 (number)", url: "https://en.wikipedia.org/wiki/1729_(number)" }
+    ],
+    tags: ["math", "pi", "number theory", "infinite series", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "nyquist-telegraph-transmission",
+    title: "Certain Topics in Telegraph Transmission Theory (the Nyquist rate)",
+    creator: "Harry Nyquist",
+    year: 1928,
+    country: "Sweden",
+    lat: 59.6157, lon: 13.3289,
+    place: "Nilsby, Värmland",
+    description:
+      "Born Harry Theodor Nykvist in the village of Nilsby, he emigrated to the United States at 18 in 1907 and spent his whole career at AT&T and Bell Labs. His 1928 paper showed that a channel of bandwidth B can carry at most 2B independent pulses per second, the root of the 'Nyquist rate' and of the sampling theorem later completed by Kotelnikov and Shannon. He also gave the Nyquist stability criterion for feedback amplifiers and, with John B. Johnson, explained thermal noise. Like Schrödinger in Vienna, he is pinned at his birthplace.",
+    links: [
+      { label: "Wikipedia: Harry Nyquist", url: "https://en.wikipedia.org/wiki/Harry_Nyquist" },
+      { label: "Wikipedia: Nyquist rate", url: "https://en.wikipedia.org/wiki/Nyquist_rate" },
+      { label: "Wikipedia: Nyquist–Shannon sampling theorem", url: "https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem" }
+    ],
+    tags: ["signal", "sampling", "communication", "digital audio", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "turing-computable-numbers",
+    title: "On Computable Numbers (the Turing machine)",
+    creator: "Alan Turing",
+    year: 1936,
+    country: "United Kingdom",
+    lat: 52.2043, lon: 0.1149,
+    place: "Cambridge",
+    description:
+      "Written while the London-born Turing was a young fellow of King's College, Cambridge, On Computable Numbers (1936) imagined a machine reading and writing symbols on an endless tape and proved that no general method can decide, for every program, whether it will ever halt. It became the founding picture of computer science. Later, at Manchester, his 1951 programming manual for the Ferranti computer explained how to make it play notes with its 'hoot' instruction, and that machine made some of the earliest recorded computer music.",
+    links: [
+      { label: "Wikipedia: Alan Turing", url: "https://en.wikipedia.org/wiki/Alan_Turing" },
+      { label: "Wikipedia: Turing machine", url: "https://en.wikipedia.org/wiki/Turing_machine" },
+      { label: "Wikipedia: Turing's proof", url: "https://en.wikipedia.org/wiki/Turing%27s_proof" }
+    ],
+    tags: ["computing", "math", "logic", "computer music", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "gabor-theory-of-communication",
+    title: "Theory of Communication (Gabor atoms & time–frequency uncertainty)",
+    creator: "Dennis Gabor (Gábor Dénes)",
+    year: 1946,
+    country: "Hungary",
+    lat: 47.4979, lon: 19.0402,
+    place: "Budapest",
+    description:
+      "Born in Budapest, Gabor left Germany for Britain in 1933 and worked at British Thomson-Houston in Rugby, where he wrote Theory of Communication (1946). It showed that a signal can't be pinned down sharply in both time and frequency at once, tiled the time–frequency plane into cells he called logons, and proposed Gaussian-windowed tones (now called Gabor atoms) as 'acoustical quanta', a forerunner of the short-time Fourier transform and of granular synthesis. In 1947, also at Rugby, he invented holography, which earned him the 1971 Nobel Prize in Physics. He is pinned at his birthplace.",
+    links: [
+      { label: "Wikipedia: Dennis Gabor", url: "https://en.wikipedia.org/wiki/Dennis_Gabor" },
+      { label: "Wikipedia: Gabor atom", url: "https://en.wikipedia.org/wiki/Gabor_atom" },
+      { label: "Wikipedia: Holography", url: "https://en.wikipedia.org/wiki/Holography" }
+    ],
+    tags: ["signal", "waves", "physics", "sound design", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "bell-labs-sound-spectrograph",
+    title: "The sound spectrograph",
+    creator: "Walter Koenig, Hugh K. Dunn & L. Y. Lacy (Bell Telephone Laboratories)",
+    year: 1946,
+    country: "United States of America",
+    lat: 40.684, lon: -74.401,
+    place: "Bell Labs, New Jersey",
+    description:
+      "In 1946 Koenig, Dunn and Lacy described the sound spectrograph: a machine that draws sound as a picture, with time running across, frequency up the page and loudness as darkness. Developed during the Second World War, while Bell Labs was moving its research from Manhattan to Murray Hill, it fed Potter, Kopp and Green's book Visible Speech (1947) and transformed phonetics and the study of birdsong. Every spectrogram app, and every image ItWave paints into sound, is read on its descendants.",
+    links: [
+      { label: "Wikipedia: Spectrogram", url: "https://en.wikipedia.org/wiki/Spectrogram" },
+      { label: "Wikipedia: Bell Labs", url: "https://en.wikipedia.org/wiki/Bell_Labs" }
+    ],
+    tags: ["audio-evolution", "acoustics", "spectrogram", "signal", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "shannon-information-theory",
+    title: "A Mathematical Theory of Communication",
+    creator: "Claude Shannon",
+    year: 1948,
+    country: "United States of America",
+    lat: 40.684, lon: -74.401,
+    place: "Bell Labs, New Jersey",
+    description:
+      "Born in Petoskey and raised in Gaylord, Michigan, Shannon wrote A Mathematical Theory of Communication (1948) at Bell Labs. It measured information in bits (a word he credited to John Tukey), defined a channel's capacity, and proved that nearly error-free messages are possible right up to that limit. His 1949 paper Communication in the Presence of Noise gave the sampling theorem and the capacity law C = B log2(1 + S/N) that every modem lives by. Years earlier, his 1937 master's thesis had shown that relay switching circuits can carry out Boolean logic.",
+    links: [
+      { label: "Wikipedia: Claude Shannon", url: "https://en.wikipedia.org/wiki/Claude_Shannon" },
+      { label: "Wikipedia: A Mathematical Theory of Communication", url: "https://en.wikipedia.org/wiki/A_Mathematical_Theory_of_Communication" },
+      { label: "Wikipedia: Shannon–Hartley theorem", url: "https://en.wikipedia.org/wiki/Shannon%E2%80%93Hartley_theorem" }
+    ],
+    tags: ["information theory", "communication", "binary", "sampling", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "cooley-tukey-fft",
+    title: "The fast Fourier transform (FFT)",
+    creator: "James W. Cooley & John W. Tukey",
+    year: 1965,
+    country: "United States of America",
+    lat: 41.2098, lon: -73.802,
+    place: "IBM Research, Yorktown Heights, New York",
+    description:
+      "James Cooley of IBM Research and John Tukey of Princeton and Bell Labs published the fast Fourier transform in 1965, cutting the work of an N-point Fourier transform from about N² steps to about N log N. Physicist Richard Garwin brought them together, partly to help detect nuclear tests from seismic records. Gauss had found much the same trick around 1805, but it lay unpublished until after his death. The pin is at IBM's Thomas J. Watson Research Center, where Cooley programmed it.",
+    links: [
+      { label: "Wikipedia: Cooley–Tukey FFT algorithm", url: "https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm" },
+      { label: "Wikipedia: James Cooley", url: "https://en.wikipedia.org/wiki/James_Cooley" },
+      { label: "Wikipedia: John Tukey", url: "https://en.wikipedia.org/wiki/John_Tukey" }
+    ],
+    tags: ["math", "computing", "signal", "digital audio", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "schroeder-low-peak-factor",
+    title: "Schroeder phases: low-peak-factor signals",
+    creator: "Manfred R. Schroeder",
+    year: 1970,
+    country: "Germany",
+    lat: 51.5413, lon: 9.9158,
+    place: "Göttingen",
+    description:
+      "Born in Ahlen, Westphalia, Schroeder took his doctorate at Göttingen, led acoustics and speech research at Bell Labs, and from 1969 was a professor in Göttingen while still working with Bell Labs. His 1970 paper gave the quadratic 'Schroeder phases' that let many sine waves add together without towering peaks, now standard in audio test signals and multi-tone measurement. He also pioneered digital artificial reverberation and invented the number-theory 'Schroeder diffusers' used in concert halls and studios.",
+    links: [
+      { label: "Wikipedia: Manfred R. Schroeder", url: "https://en.wikipedia.org/wiki/Manfred_R._Schroeder" },
+      { label: "Wikipedia: Crest factor", url: "https://en.wikipedia.org/wiki/Crest_factor" },
+      { label: "Wikipedia: Diffuser (acoustics)", url: "https://en.wikipedia.org/wiki/Diffuser_(acoustics)" }
+    ],
+    tags: ["acoustics", "signal", "number theory", "sound design", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "wendy-carlos-tuning",
+    title: "Switched-On Bach & Tuning: At the Crossroads",
+    creator: "Wendy Carlos",
+    year: 1968,
+    country: "United States of America",
+    lat: 40.7831, lon: -73.9712,
+    place: "New York City",
+    description:
+      "Born in Pawtucket, Rhode Island, Wendy Carlos studied music and physics at Brown and composition at Columbia, and worked closely with Robert Moog (see the Trumansburg pin). Switched-On Bach (1968), made with producer Rachel Elkind on a Moog modular in her New York studio, won three Grammys and brought the synthesizer to the world. On Beauty in the Beast (1986) and in her paper 'Tuning: At the Crossroads' (1987) she explored just intonation and new non-octave scales (alpha, beta and gamma), showing that tuning and timbre belong together.",
+    links: [
+      { label: "Wikipedia: Wendy Carlos", url: "https://en.wikipedia.org/wiki/Wendy_Carlos" },
+      { label: "Wikipedia: Switched-On Bach", url: "https://en.wikipedia.org/wiki/Switched-On_Bach" },
+      { label: "Wikipedia: Alpha scale (from Beauty in the Beast)", url: "https://en.wikipedia.org/wiki/Alpha_scale" },
+      { label: "Wendy Carlos's official site", url: "https://www.wendycarlos.com/" }
+    ],
+    tags: ["audio-evolution", "music", "synthesis", "tuning", "infinite-compassion"],
+    example: false
+  },
+  {
+    id: "shor-quantum-factoring",
+    title: "Shor's algorithm & the quantum Fourier transform",
+    creator: "Peter Shor",
+    year: 1994,
+    country: "United States of America",
+    lat: 40.684, lon: -74.401,
+    place: "Bell Labs, New Jersey",
+    description:
+      "Working at AT&T Bell Labs in Murray Hill, Peter Shor showed in 1994 that a quantum computer could factor large numbers and compute discrete logarithms in polynomial time. At its heart is a quantum Fourier transform that finds a hidden period: the mathematics Fourier gave us for heat, now acting on quantum amplitudes. It turned quantum computing into a field and set off the move to post-quantum cryptography. Born in New York City, he is now a professor at MIT.",
+    links: [
+      { label: "Wikipedia: Peter Shor", url: "https://en.wikipedia.org/wiki/Peter_Shor" },
+      { label: "Wikipedia: Shor's algorithm", url: "https://en.wikipedia.org/wiki/Shor%27s_algorithm" },
+      { label: "Wikipedia: Quantum Fourier transform", url: "https://en.wikipedia.org/wiki/Quantum_Fourier_transform" }
+    ],
+    tags: ["computing", "quantum", "math", "infinite-compassion"],
+    example: false
+  },
+
+  /* ---------- The Infinite Compassion: named in the paper or part of its lineage, but not in its reference list ---------- */
+  {
+    id: "banneker-clock-almanacs",
+    title: "A wooden clock, the almanacs & the survey of the federal capital",
+    creator: "Benjamin Banneker",
+    year: 1791,
+    country: "United States of America",
+    lat: 39.2709, lon: -76.7886,
+    place: "Oella, Maryland",
+    description:
+      "Born free in 1731 on his family's farm by the Patapsco River in Baltimore County, near today's Oella, Benjamin Banneker taught himself mathematics and astronomy. Around 1753 he carved a wooden striking clock that kept time for decades. In 1791 he helped Andrew Ellicott survey the boundary of the new federal district (Washington, D.C.), sent Thomas Jefferson his almanac with a letter challenging slavery, and from 1792 published almanacs built on his own astronomical calculations. He sits in the shared-classroom illustration of The Infinite Compassion.",
+    links: [
+      { label: "Wikipedia: Benjamin Banneker", url: "https://en.wikipedia.org/wiki/Benjamin_Banneker" }
+    ],
+    tags: ["math", "astronomy", "invention", "teaching", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "hartley-transmission-of-information",
+    title: "Transmission of Information (measuring information)",
+    creator: "Ralph Hartley",
+    year: 1928,
+    country: "United States of America",
+    lat: 40.7369, lon: -74.0089,
+    place: "Bell Labs West Street, New York City",
+    description:
+      "Working at Bell Labs' West Street headquarters in Manhattan, the Nevada-born Hartley published Transmission of Information (1928), the first attempt to measure information mathematically: the amount grows with the logarithm of the number of possible messages. He is the 'Hartley' in the Shannon–Hartley theorem that The Infinite Compassion uses to count bits per pixel, and a unit of information, the hartley, is named after him. He also invented the Hartley oscillator (1915) and the Hartley transform (1942).",
+    links: [
+      { label: "Wikipedia: Ralph Hartley", url: "https://en.wikipedia.org/wiki/Ralph_Hartley" },
+      { label: "Wikipedia: Shannon–Hartley theorem", url: "https://en.wikipedia.org/wiki/Shannon%E2%80%93Hartley_theorem" },
+      { label: "Wikipedia: Hartley (unit)", url: "https://en.wikipedia.org/wiki/Hartley_(unit)" }
+    ],
+    tags: ["information theory", "communication", "signal", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "kotelnikov-sampling-theorem",
+    title: "The sampling theorem (1933)",
+    creator: "Vladimir Kotelnikov",
+    year: 1933,
+    country: "Russia",
+    lat: 55.7558, lon: 37.6173,
+    place: "Moscow",
+    description:
+      "In a 1933 report in Moscow, Vladimir Kotelnikov, a young engineer from the Moscow Power Engineering Institute, proved that any band-limited signal can be rebuilt exactly from samples taken at twice its highest frequency, years before Shannon's 1949 version. Written in Russian, it went largely unnoticed in the West for decades; today the result is often credited jointly to Whittaker, Nyquist, Kotelnikov and Shannon. Born in Kazan, he later led Soviet radar studies of the planets.",
+    links: [
+      { label: "Wikipedia: Vladimir Kotelnikov", url: "https://en.wikipedia.org/wiki/Vladimir_Kotelnikov" },
+      { label: "Wikipedia: Nyquist–Shannon sampling theorem", url: "https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem" }
+    ],
+    tags: ["signal", "sampling", "communication", "digital audio", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "morlet-wavelets",
+    title: "Wavelets & the Morlet wavelet",
+    creator: "Jean Morlet (with Alex Grossmann)",
+    year: 1984,
+    country: "France",
+    lat: 43.2965, lon: 5.3698,
+    place: "Marseille",
+    description:
+      "Jean Morlet, a geophysicist at the French oil company Elf Aquitaine, wanted to read seismic echoes that the fixed window of the short-time Fourier transform blurred. Around 1981 he began analysing them with stretched and shifted copies of one Gaussian-windowed wave, which he called ondelettes, 'little waves'. With theoretical physicist Alex Grossmann at the Centre de Physique Théorique in Marseille he showed the transform could be inverted exactly (1984), starting the wavelet revolution that runs through JPEG 2000 and modern signal analysis. The Morlet wavelet is the analytic core of the Ramanujan Chime.",
+    links: [
+      { label: "Wikipedia: Jean Morlet", url: "https://en.wikipedia.org/wiki/Jean_Morlet" },
+      { label: "Wikipedia: Morlet wavelet", url: "https://en.wikipedia.org/wiki/Morlet_wavelet" },
+      { label: "Wikipedia: Continuous wavelet transform", url: "https://en.wikipedia.org/wiki/Continuous_wavelet_transform" }
+    ],
+    tags: ["signal", "waves", "math", "geophysics", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "narayana-cows-supergolden",
+    title: "Gaṇita Kaumudī & Narayana's cows (the supergolden ratio)",
+    creator: "Narayana Pandita",
+    year: 1356,
+    country: "India",
+    lat: 25.3176, lon: 82.9739,
+    place: "Northern India (symbolic pin at Varanasi)",
+    description:
+      "In his Gaṇita Kaumudī ('Moonlight of Mathematics', 1356) Narayana Pandita posed a herd problem: a cow has a calf every year, and each calf starts doing the same from its fourth year. The herd counts 1, 1, 1, 2, 3, 4, 6, 9, 13, 19, 28 and onward (each the sum of the term before and the one three back) grow by the supergolden ratio ψ ≈ 1.4656, the 3D equilibrium of The Infinite Compassion, and 19 is the Chime's default Order N. Little is known of his life beyond signs that he worked in northern India, so this pin sits at Varanasi, a historic centre of Sanskrit learning, only as a symbol.",
+    links: [
+      { label: "Wikipedia: Narayana Pandita", url: "https://en.wikipedia.org/wiki/Narayana_Pandita_(mathematician)" },
+      { label: "OEIS A000930: Narayana's cows sequence", url: "https://oeis.org/A000930" },
+      { label: "Wikipedia: Supergolden ratio", url: "https://en.wikipedia.org/wiki/Supergolden_ratio" }
+    ],
+    tags: ["math", "number theory", "ratios", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "macdonald-sstv",
+    title: "Slow-scan television (SSTV)",
+    creator: "Copthorne Macdonald",
+    year: 1957,
+    country: "United States of America",
+    lat: 38.0307, lon: -84.504,
+    place: "University of Kentucky, Lexington",
+    description:
+      "In 1957 Copthorne Macdonald, an engineering student and radio amateur at the University of Kentucky, read about Bell Labs' picture-phone experiments and realised a still picture could fit through an ordinary voice channel if it was sent slowly enough. He built slow-scan television as an independent project and described it in QST in 1958. Amateurs still trade SSTV pictures today, including ones sent down from the International Space Station, and The Infinite Compassion's Visual OFDM rethinks the same idea across many parallel tones.",
+    links: [
+      { label: "Wikipedia: Slow-scan television", url: "https://en.wikipedia.org/wiki/Slow-scan_television" }
+    ],
+    tags: ["radio", "image", "signal", "invention", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "chang-ofdm",
+    title: "Orthogonal frequency-division multiplexing (OFDM)",
+    creator: "Robert W. Chang",
+    year: 1966,
+    country: "United States of America",
+    lat: 40.3668, lon: -74.1716,
+    place: "Bell Labs Holmdel, New Jersey",
+    description:
+      "Robert W. Chang of Bell Labs showed in 1966 how to send many data streams side by side on overlapping but orthogonal carriers without them interfering, and his patent for an orthogonal frequency multiplex system was granted in 1970. Weinstein and Ebert showed in 1971 that it could be done with the discrete Fourier transform, and today OFDM carries Wi-Fi, 4G and 5G, digital TV and DAB radio. ItWave's Visual OFDM borrows its spirit.",
+    links: [
+      { label: "Wikipedia: Orthogonal frequency-division multiplexing", url: "https://en.wikipedia.org/wiki/Orthogonal_frequency-division_multiplexing" },
+      { label: "US Patent 3,488,445 (Google Patents)", url: "https://patents.google.com/patent/US3488445A/en" }
+    ],
+    tags: ["radio", "communication", "signal", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "daphne-oram-oramics",
+    title: "Oramics: drawn sound",
+    creator: "Daphne Oram",
+    year: "1960s",
+    country: "United Kingdom",
+    lat: 51.3337, lon: 0.3191,
+    place: "Fairseat, Kent",
+    description:
+      "Daphne Oram co-founded the BBC Radiophonic Workshop in 1958, then left to set up her own studio at Tower Folly, a converted oast house in Fairseat, Kent. There, helped by a Gulbenkian Foundation grant, she built the Oramics machine: you draw shapes on strips of 35mm film, and photocells read the drawings as pitch, loudness and timbre. Drawing a picture to make a sound is the same road ItWave travels (see also Murzin's ANS synthesizer in Moscow). The machine is now in the Science Museum in London.",
+    links: [
+      { label: "Wikipedia: Daphne Oram", url: "https://en.wikipedia.org/wiki/Daphne_Oram" },
+      { label: "Wikipedia: Oramics", url: "https://en.wikipedia.org/wiki/Oramics" },
+      { label: "The Daphne Oram Trust", url: "https://www.daphneoram.org/" }
+    ],
+    tags: ["audio-evolution", "synthesis", "sound design", "invention", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "cavalieri-indivisibles",
+    title: "Geometria indivisibilibus & Cavalieri's principle",
+    creator: "Bonaventura Cavalieri",
+    year: 1635,
+    country: "Italy",
+    lat: 44.4949, lon: 11.3426,
+    place: "Bologna",
+    description:
+      "Born in Milan and professor of mathematics at the University of Bologna from 1629, Cavalieri published Geometria indivisibilibus (1635), imagining solids as stacks of infinitely thin parallel slices. His principle—that two solids with equal cross-sectional areas at every height have equal volume—bridged Archimedes' geometry and integral calculus, and gives the Ramanujan Chime its exact slice-by-slice hollow-sphere decomposition.",
+    links: [
+      { label: "Wikipedia: Bonaventura Cavalieri", url: "https://en.wikipedia.org/wiki/Bonaventura_Cavalieri" },
+      { label: "Wikipedia: Cavalieri's principle", url: "https://en.wikipedia.org/wiki/Cavalieri%27s_principle" }
+    ],
+    tags: ["math", "geometry", "calculus", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "laplace-transform",
+    title: "The Laplace transform & Théorie analytique des probabilités",
+    creator: "Pierre-Simon Laplace",
+    year: 1812,
+    country: "France",
+    lat: 48.8566, lon: 2.3522,
+    place: "Paris",
+    description:
+      "Working in Paris alongside Lagrange and Fourier, Pierre-Simon Laplace developed the integral transform that now bears his name in his 1812 treatise on probability (building on earlier work from 1785). By replacing pure oscillation iω with complex frequency s = σ + iω, the Laplace transform captures both exponential growth/decay and oscillation in one stroke—the exact mathematics uniting radial breathing and pitch in the Ramanujan Chime.",
+    links: [
+      { label: "Wikipedia: Pierre-Simon Laplace", url: "https://en.wikipedia.org/wiki/Pierre-Simon_Laplace" },
+      { label: "Wikipedia: Laplace transform", url: "https://en.wikipedia.org/wiki/Laplace_transform" }
+    ],
+    tags: ["math", "physics", "waves", "signal", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "klein-four-group",
+    title: "The Klein four-group (Vierergruppe) & the Erlangen program",
+    creator: "Felix Klein",
+    year: 1884,
+    country: "Germany",
+    lat: 51.3397, lon: 12.3731,
+    place: "Leipzig",
+    description:
+      "While teaching at the University of Leipzig, Felix Klein published his 1884 Lectures on the Icosahedron and named the Vierergruppe—the Klein four-group V₄, the four-element symmetry group of flips and half-turns where every move is its own inverse. Earlier at Erlangen (1872) he had unified geometry through symmetry groups, and in The Infinite Compassion V₄ governs the four zero-cost polarity twins {P, −P, P̄, −P̄} across 1D registers, 2D spectrograms and 3D phasors.",
+    links: [
+      { label: "Wikipedia: Felix Klein", url: "https://en.wikipedia.org/wiki/Felix_Klein" },
+      { label: "Wikipedia: Klein four-group", url: "https://en.wikipedia.org/wiki/Klein_four-group" }
+    ],
+    tags: ["math", "geometry", "symmetry", "algebra", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "cramer-rao-bound",
+    title: "The Cramér–Rao lower bound",
+    creator: "C. R. Rao & Harald Cramér",
+    year: 1945,
+    country: "India",
+    lat: 22.5726, lon: 88.3639,
+    place: "Kolkata (Calcutta)",
+    description:
+      "At the University of Calcutta in 1945, C. R. Rao proved a fundamental speed limit for measurement: no unbiased estimator can pin down a parameter more sharply than the inverse of the Fisher information. Harald Cramér in Stockholm published the same bound independently in 1946. In The Infinite Compassion it marks the precision ceiling for Tier-2 parametric Seed DNA recovery beyond blind spectrogram bin widths.",
+    links: [
+      { label: "Wikipedia: Cramér–Rao bound", url: "https://en.wikipedia.org/wiki/Cram%C3%A9r%E2%80%93Rao_bound" },
+      { label: "Wikipedia: C. R. Rao", url: "https://en.wikipedia.org/wiki/C._R._Rao" },
+      { label: "Wikipedia: Harald Cramér", url: "https://en.wikipedia.org/wiki/Harald_Cram%C3%A9r" }
+    ],
+    tags: ["math", "statistics", "information theory", "signal", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "gray-reflected-binary-code",
+    title: "Reflected binary code (Gray code)",
+    creator: "Frank Gray",
+    year: 1947,
+    country: "United States of America",
+    lat: 40.684, lon: -74.401,
+    place: "Bell Labs, New Jersey",
+    description:
+      "In a 1947 Bell Labs patent application (granted 1953) for pulse-code communication, physicist Frank Gray described a 'reflected binary code' in which every step from one number to the next flips only a single bit, preventing glitchy readings on mechanical encoders and early vacuum-tube converters. BitWave uses the same XOR-neighbor structure (H ⊕ rol(H, 4)) as its spatial Gray edge derivative.",
+    links: [
+      { label: "Wikipedia: Gray code", url: "https://en.wikipedia.org/wiki/Gray_code" },
+      { label: "Wikipedia: Frank Gray (researcher)", url: "https://en.wikipedia.org/wiki/Frank_Gray_(researcher)" }
+    ],
+    tags: ["binary", "signal", "computing", "communication", "infinite-compassion-lineage"],
+    example: false
+  },
+  {
+    id: "bohlen-golden-scale",
+    title: "The 833-cents golden scale & the Bohlen–Pierce scale",
+    creator: "Heinz Bohlen",
+    year: 1978,
+    country: "Germany",
+    lat: 53.5511, lon: 9.9937,
+    place: "Hamburg",
+    description:
+      "Working in Hamburg as a microwave electronics engineer, Heinz Bohlen explored microtonal scales built from combination tones rather than the traditional 2:1 octave—developing the 13-step Bohlen–Pierce scale (1972, published 1978) and the 833-cents scale, whose repeating interval converges on the golden ratio φ ≈ 1.618. That 833.1-cent interval is the exact 2D Archimedes-slice equilibrium (λ = 1/2) in The Infinite Compassion.",
+    links: [
+      { label: "Wikipedia: Bohlen–Pierce scale", url: "https://en.wikipedia.org/wiki/Bohlen%E2%80%93Pierce_scale" },
+      { label: "Wikipedia: 833 cents scale", url: "https://en.wikipedia.org/wiki/833_cents_scale" }
+    ],
+    tags: ["music-and-math", "tuning", "scales", "ratios", "infinite-compassion-lineage"],
+    example: false
+  },
+
+  /* ---------- Starter examples (swap these for your own!) ---------- */
   {
     id: "theremin",
     title: "The theremin",
